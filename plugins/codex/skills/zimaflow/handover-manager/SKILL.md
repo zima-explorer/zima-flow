@@ -96,14 +96,6 @@ sync_reason: 有意不同步：套件内部子 Skill，由 Zimaflow 主入口路
 - **secrets 处理状态**：{命中 path:line；是否已 revoke/rotate；是否已补 .env.example / .gitignore；未处理项交下一轮——不写密钥原文}
 - **release readiness**：{最近一次 `zimaflow release-check` 的 next_action（ready / need_...）；未完成缺口（verify / archive / handover / secret review / manual）；四问中待人工确认的问题；rollback 路径是否待补；通知对象/通知内容是否待补——不写发布 token/secret 原文}
 
-## Knowledge Usage
-
-（本轮读取、引用、应用或质疑过的知识 ID；如无则写"无"）
-
-| Knowledge ID | 状态 | 阶段 | 说明 |
-|--------------|------|------|------|
-| kf-... | loaded / cited / applied / challenged | routing / planning / implementation / closure | 简要说明 |
-
 ## Code Graph Evidence
 
 （本轮使用 `codebase-memory-mcp` / `code-graph-to-diagram` 查询、生成或引用过代码图证据时填写；未使用则写"无"。这里只写查询摘要、产物路径和结论，不粘贴 MCP 原始长输出。）
@@ -141,14 +133,13 @@ sync_reason: 有意不同步：套件内部子 Skill，由 Zimaflow 主入口路
 5. **汇总 Verification Evidence**：如果 state 中存在 `verification`，将 `opsx_verify`、`full_tests`、`last_command`、`last_result`、`evidence_path`、`blocked_reason`、`verified_at` 汇总到 handover 的 `## 验证 / Verification Evidence`；如果没有 state，则从本轮实际运行命令中整理同样字段。不要把长日志或密钥值复制进 handover，只写路径、URL 或简短结果。
 6. **汇总 Work Items**：如果轻量模式启用了 `references/Design-Light-Work-Items.md`，读取 `work-items.yaml` 或本轮任务台账，把路径和摘要写入 `## Work Items`；没有落盘台账时，在 handover 表格中承接同样字段。`done` 项要有验证/证据，`blocked` 项要有阻塞原因和下一步。若台账文件使用 `draft_ / ready_ / done/` 前缀，只记录它的人类可读状态，不把文件名前缀当作机器状态真源。
 7. **更新 Context Index**：如果存在 `docs://.zimaflow/context-index.yaml`，生成 handover 后只更新 `workflow.latest_handover`、必要时更新 `workflow.latest_state` 和 `updated_at`；不要把 handover 正文、文件清单或验证日志复制到 index。如果 index 不存在，不为普通收尾强制创建，可在遗留中建议老项目补 `legacy-project-onboarding`
-8. **汇总 Knowledge Usage**：读取 reconciler 输出和本轮对锚点表 / `lessons-common.md` / 项目 `lessons.md` 的使用记录，把 loaded/cited/applied/challenged 的 knowledge ID 写入 handover 的 `## Knowledge Usage`
-9. **汇总 Code Graph Evidence**：如果本轮使用过 `codebase-memory-mcp` / `code-graph-to-diagram`，把查询摘要、图表路径、1-3 条结论、限制和未确认推断写入 `## Code Graph Evidence`；不要粘贴原始 MCP 长输出，不把静态图写成 runtime trace
-10. **触发 learn Skill 扫描**：回顾本次 session，识别是否有值得沉淀的经验（用户纠正、排错过程、技术决策、重复踩坑等）。如有候选 lessons，在 handover 文档末尾追加 `## 待沉淀经验` 小节，列出候选条目等用户确认
-11. 写入项目文档目录
-12. **写入恢复命令**：在"启动指引"里写清下次 session 的 restore command。当前在代码仓内继续时用 `zimaflow recall`；需要跨目录点名项目时用 `zimaflow recall --project <项目名>`；多项目回看时提示 `zimaflow recall --all`。恢复命令是 session restore entrypoint，不替代 handover 全文。
-13. **完成 archived → closed**：如果 change 已归档，在项目文档同步完成、handover 文件落盘并回写 state 路径后运行：
+8. **汇总 Code Graph Evidence**：如果本轮使用过 `codebase-memory-mcp` / `code-graph-to-diagram`，把查询摘要、图表路径、1-3 条结论、限制和未确认推断写入 `## Code Graph Evidence`；不要粘贴原始 MCP 长输出，不把静态图写成 runtime trace
+9. **触发经验沉淀检查**：回顾本次 session，识别是否有值得沉淀的经验（用户纠正、排错过程、技术决策、重复踩坑等）。如有候选条目，在 handover 文档末尾追加 `## 待沉淀经验` 小节，列出候选条目等用户确认；判断标准见 `references/experience-capture.md`（包内提供时）。
+10. 写入项目文档目录
+11. **写入恢复命令**：在"启动指引"里写清下次 session 的 restore command。当前在代码仓内继续时用 `zimaflow recall`；需要跨目录点名项目时用 `zimaflow recall --project <项目名>`；多项目回看时提示 `zimaflow recall --all`。恢复命令是 session restore entrypoint，不替代 handover 全文。
+12. **完成 archived → closed**：如果 change 已归档，在项目文档同步完成、handover 文件落盘并回写 state 路径后运行：
     `zimaflow finalize <change> --docs-synced --handover <repo:// 或 docs:// handover 路径> --json`。若有 `blocking_reasons`，先解决且不得宣称完成。随后运行 `zimaflow close --json`；只有 `next_action=can_close` 才能进入完成回复。
-14. 告知用户：
+13. 告知用户：
    > 交接文档已生成：`{文件路径}`
    > 下次在任何工具中说"继续 {项目名} 的 {需求名}"，或先运行 `{restore command}` 即可恢复。
    > （如有待沉淀经验）另外发现 {N} 条值得沉淀的经验，见文档末尾，请确认是否沉淀。
@@ -161,8 +152,7 @@ handover-manager 不能因为 `git status` clean、测试通过、提交完成�
 
 - ❌ 明确缺失：默认建议"现在补"，用户明确跳过时才写入 handover 遗留
 - 📝 建议补充：交给用户选择现在补、记入遗留，或本轮不处理
-- 🧠 Learn 候选：只列出候选，不自动写入 lessons；等待用户确认后再交给 learn Skill
-- 🧾 Knowledge Usage：如果本轮有知识使用，handover 必须记录 knowledge ID 和状态；如果 usage ledger 缺事件，写入遗留或待沉淀经验
+- 🧠 经验候选：只列出候选，不自动写入 `<docs_dir>/lessons.md`；等待用户确认后再写入
 - 🛡️ Guardrail 收口：如果本轮涉及 hotfix / rewind / secrets / release，把 reconciler 的核对结果承接进 handover 的"Guardrail 承接"小节（hotfix 24h 待补项、rewind 当前有效产物路径、secrets 处理状态、release readiness next_action 与缺口/四问待确认项）；secrets 和发布 token 只记 `path:line` 或类别，不写原文
 
 Closing Checklist 之后仍需执行机器 gate：归档 change 先运行 `zimaflow finalize`，再运行 `zimaflow close --json`。只有后者返回 `next_action=can_close` 才允许宣称 session 完结；`archive_state_not_closed` 必须通过 finalize 解决，不能归入笼统的 docs sync 提示。
@@ -214,10 +204,7 @@ Closing Checklist 之后仍需执行机器 gate：归档 change 先运行 `zimaf
 - **不要美化进度**：如果某个任务只完成了一半，在遗留项中如实说明完成了哪部分、卡在哪里。
 - **启动指引要可操作**：写的命令必须能直接复制执行，不要写模糊的"启动服务"。
 - **恢复命令必须明确**：handover 的启动指引必须包含 `zimaflow recall` 或 `zimaflow recall --project <项目名>`；这是下个 session 的 restore entrypoint。
-- **经验沉淀不遗漏**：每次生成 handover 时都要触发 learn 扫描。宁可多提候选让用户否掉，不要漏掉有价值的踩坑经验。
-- **知识使用不丢失**：凡是本轮读取、引用、应用或质疑过的 knowledge ID，都要进入 `## Knowledge Usage`，方便下个 session 继续判断是否该升级、修订或淘汰。
-- **Knowledge Usage 是摘要不是 ledger**：handover 只记录本轮知识使用摘要；如果 reconciler 提示全局 usage ledger 缺事件，必须写入"遗留与下一步"或"待沉淀经验"，等待用户确认后交给 `learn` 通过 `zimaflow knowledge-record` 补记。禁止直接编辑能力根内的兼容期历史 JSONL。
-- **应用或质疑要变成候选**：如果某条 knowledge ID 本轮是 `applied` 或 `challenged`，handover 除了记录表格，还应在 `## 待沉淀经验` 中提示是否补 lesson、修订 lesson 或升级/降级。
+- **经验沉淀不遗漏**：每次生成 handover 时都要触发经验沉淀检查。宁可多提候选让用户否掉，不要漏掉有价值的踩坑经验。
 - **工程完成不等于 session 收口完成**：git clean、tests passed、pushed 只是工程信号；final response 宣布 session 完结前，必须先完成 session-close-reconciler 对账。
 - **close JSON 是最终硬门**：archive、reconciler 或 handover 单独完成都不是最终成功；只有 `zimaflow close --json` 的 `next_action=can_close` 允许完成表述。
 - **承接 guardrail 但不代办**：handover 可以记录 hotfix 24h 待补项、rewind 当前有效产物、secrets 需人工确认/安全处理的事项、release readiness 缺口与四问待确认项，作为下一轮待办交接；但 handover 只记录，不代为 revoke/rotate、不改密钥、不写 INCIDENT 正文、不 deploy、不打 tag。

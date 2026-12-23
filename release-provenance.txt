@@ -1,4 +1,4 @@
-zimaflow_version=1.22.14
-source_commit=24842b9d1e931237c2489b663d9cf7779a0fed9d
+zimaflow_version=1.22.18
+source_commit=4c163d618849b50a65f19a2b22a87101bdf5dee4
 host_capability_fingerprint=e5767b95151280af012b3322fff034fa5bcc58fd74e37eaad1274df9f2fed1c0
 license=MIT

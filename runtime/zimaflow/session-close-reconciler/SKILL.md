@@ -17,15 +17,15 @@ sync_reason: 有意不同步：套件内部子 Skill，由 Zimaflow 主入口路
 
 ## 与 handover-manager 的关系
 
-执行顺序：**session-close-reconciler（含 learn 候选扫描 + knowledge usage review）→ handover-manager → learn 写入确认 → `zimaflow finalize`（如已归档）→ `zimaflow close --json`**
+执行顺序：**session-close-reconciler（含经验候选扫描）→ handover-manager → 经验写入确认 → `zimaflow finalize`（如已归档）→ `zimaflow close --json`**
 
-- reconciler 先跑：对账文档完整性，同时判断本轮是否命中 learn 高置信信号，并复核本轮 loaded/applied/challenged 的 knowledge ID
-- handover-manager 后跑：生成交接文档时可以把 reconciler 发现的未补缺口和候选 lesson 记入"遗留与下一步/待沉淀经验"
-- learn 最后跑：对 reconciler 或 handover 识别出的候选 lesson 做用户确认和写入
+- reconciler 先跑：对账文档完整性，同时判断本轮是否命中经验高置信信号
+- handover-manager 后跑：生成交接文档时可以把 reconciler 发现的未补缺口和候选条目记入"遗留与下一步/待沉淀经验"
+- 经验沉淀最后跑：对 reconciler 或 handover 识别出的候选条目做用户确认和写入；判断标准见 `references/experience-capture.md`（包内提供时）
 
 reconciler 不替代 handover-manager，它们检查的维度不同：
 - reconciler 检查：**文档是否与改动同步**（向后看——这轮该更新的文档更新了吗）
-- reconciler 同时检查：**是否应该触发 learn 候选扫描**（向内看——这轮有没有值得沉淀的经验）
+- reconciler 同时检查：**是否应该触发经验候选扫描**（向内看——这轮有没有值得沉淀的经验）
 - handover-manager 检查：**下一轮需要什么信息**（向前看——接手的人需要知道什么）
 
 ## 触发时机
@@ -45,7 +45,7 @@ reconciler 不替代 handover-manager，它们检查的维度不同：
 - tests passed / verify passed
 - commit 已完成 / push 已完成 / PR 已创建
 
-reconciler 的 checklist 是文档对账输入，不是最终完成信号。处理或记录其中的 ❌ 明确缺失、📝 建议补充、🧠 Learn 候选，生成 handover 后，如 change 已归档则运行 `zimaflow finalize <change> --docs-synced --handover <path> --json`。最后必须运行 `zimaflow close --json`；只有返回 `next_action=can_close`，AI 才能在 final response 中表达"本轮收口完整"或"本 session 可以完结"。
+reconciler 的 checklist 是文档对账输入，不是最终完成信号。处理或记录其中的 ❌ 明确缺失、📝 建议补充、🧠 经验候选，生成 handover 后，如 change 已归档则运行 `zimaflow finalize <change> --docs-synced --handover <path> --json`。最后必须运行 `zimaflow close --json`；只有返回 `next_action=can_close`，AI 才能在 final response 中表达"本轮收口完整"或"本 session 可以完结"。
 
 ## 输入
 
@@ -53,7 +53,7 @@ reconciler 需要从当前 session 上下文中获取：
 - 本轮改动了哪些文件（`git diff --name-only` 或 session 中的改动记录）
 - 当前项目信息（先运行 `zimaflow project show --json`，使用最终 `code_root` 和 `docs_root`）
 - 当前工作模式（完整 / 轻量）
-- 本轮是否读取或应用过锚点表 / `lessons-common.md` / 项目 `lessons.md`
+- 本轮是否读取或应用过既有经验条目（项目 `<docs_dir>/lessons.md`，以及包内提供的其他经验来源）
 
 ## 执行步骤
 
@@ -86,8 +86,8 @@ ls -lt <改动文件> 2>/dev/null
 | rewind / 需求纠偏 | 本轮回退了已确认的 contract / Decision / OpenSpec / tasks / implementation（用户说"理解错了/回到上一版/改范围/先撤回"等） |
 | secrets_scan 命中或敏感配置风险 | `zimaflow close` 报 `secrets_scan: suspected`，或本轮新增/改动 api_key/token/secret/password/private_key 等敏感配置 |
 | release readiness / 发布前检查 | 用户表达准备发布、上线、发版、交付、打 tag、发布到生产等意图 |
-| learn 高置信信号 | 用户纠正关键判断、真源/runtime 路径误用、公开内容脱敏或状态修正、规则直接回写到 Skill、同类问题重复出现 |
-| knowledge usage | 本轮读取、引用、应用或质疑了带 `ID` 的 lesson/pattern |
+| 经验高置信信号 | 用户纠正关键判断、真源/runtime 路径误用、公开内容脱敏或状态修正、规则直接回写到 Skill、同类问题重复出现 |
+| 经验条目复用 | 本轮读取、引用、应用或质疑了带 `ID` 的既有经验条目 |
 | code graph evidence | 本轮使用了 `codebase-memory-mcp` / `code-graph-to-diagram` 查询、生成图表或引用代码图结论 |
 | light work items | 轻量模式启用了 `references/Design-Light-Work-Items.md`，或本轮存在 `work-items.yaml` / handover `## Work Items` 表格 |
 
@@ -144,8 +144,8 @@ Guardrails Catalog 是收口时统一规则 ID 与报告措辞的单一真源。
 | `PROGRESS.md` | `git diff` 中是否包含该文件；或本 session 中是否有对该文件的写入 |
 | `README.md`（项目或 skill 的） | 同上 |
 | `Decisions/` 下的决策文档 | `ls <docs_root>/Decisions/` 中是否有今天的新文件或修改 |
-| `lessons-common.md` / 项目 `lessons.md` | 是否在本 session 中已触发 learn 并写入 |
-| 全局 knowledge usage ledger | 如果本轮按锚点加载、引用、应用或质疑知识，是否已通过 `zimaflow knowledge-record` 追加 usage 事件 |
+| 项目 `lessons.md`（及包内提供的其他经验来源） | 是否在本 session 中已触发经验沉淀并写入 |
+| 全局 knowledge usage ledger | 仅在包内提供该能力时适用：本轮按锚点加载、引用、应用或质疑知识后是否已追加 usage 事件 |
 | `openspec/specs/` | 如果有 archive 操作，specs 是否已更新 |
 | `config.yaml` | 如果改了约束类规则，是否同步 |
 | `.zimaflow-state.yaml` | 如果本轮推进了 OpenSpec change 阶段，phase、verify、archive、handover 是否与实际状态一致 |
@@ -479,7 +479,7 @@ grep -n '^[[:space:]]*- \[' openspec/changes/<name>/tasks.md
 当某个证据节的结论是 `not_applicable` / "本轮无适用项"时，**不要单独输出一个只有一句话的空节**。把当轮所有此类分节合并成一行，放在对应分段末尾：
 
 ```markdown
-*本轮无适用项：Work Items、Guardrail 收口、Code Graph Evidence、Knowledge Usage*
+*本轮无适用项：Work Items、Guardrail 收口、Code Graph Evidence*
 ```
 
 **边界：这只是显示合并，不减少检查项。** 所有分项仍然要按各自的 Step 逐项检查，只是在结果为 not_applicable 时折叠显示。禁止退化成"不检查就不显示"——没检查过的项不能计入这一行，只有确认过确实不适用的才能折叠。
@@ -530,7 +530,7 @@ grep -n '^[[:space:]]*- \[' openspec/changes/<name>/tasks.md
 ### 🛡️ Guardrail 收口
 - （本轮涉及 hotfix / rewind / secrets / release 时列出核对结果；密钥和发布 token 只写 path:line 或类别、不写值）
 
-*（Handover / Code Graph Evidence / Knowledge Usage 如为 not_applicable，按规则 A 折叠；🧠 Learn 候选不参与折叠）*
+*（Handover / Code Graph Evidence 如为 not_applicable，按规则 A 折叠；🧠 经验候选不参与折叠）*
 
 ---
 #### 三、交接与经验回流
@@ -541,10 +541,7 @@ grep -n '^[[:space:]]*- \[' openspec/changes/<name>/tasks.md
 ### 🧭 Code Graph Evidence
 - （列出本轮代码图证据记录情况）
 
-### 🧾 Knowledge Usage
-- （列出本轮知识 ID 的 loaded/cited/applied/challenged 状态）
-
-### 🧠 Learn 候选
+### 🧠 经验候选
 - （命中高置信信号时列出候选；未命中时写"未发现高置信候选"）
 
 *（同上，not_applicable 分节折叠）*
@@ -568,7 +565,7 @@ grep -n '^[[:space:]]*- \[' openspec/changes/<name>/tasks.md
 *本轮无适用项：Work Items、OpenSpec Tasks Sync*
 ```
 
-`🧠 Learn 候选` 即使未命中也要显式写"未发现高置信候选"，**不参与折叠**——它是 Learn 候选扫描 Gate 的强制输出，必须能看到扫描确实执行过。
+`🧠 经验候选` 即使未命中也要显式写"未发现高置信候选"，**不参与折叠**——它是经验候选扫描 Gate 的强制输出，必须能看到扫描确实执行过。
 
 分段只是阅读顺序，不是新增门禁；折叠只是版面优化，不减少检查项。所有分项仍然是 soft check 且仍需逐项检查，reconciler 不因为分段或折叠而自动阻断、不自动写回任何文件。
 
@@ -576,8 +573,7 @@ grep -n '^[[:space:]]*- \[' openspec/changes/<name>/tasks.md
 
 - 如果有 ❌ 明确缺失项 → 默认建议"现在补"，补完后再生成 handover；只有用户明确选择跳过时，才记入 handover 遗留或继续后续流程
 - 如果只有 📝 建议补充 → 告知用户，由用户决定现在补、记入 handover 遗留，或本轮不处理
-- 如果有 🧠 Learn 候选 → 只列出候选，不自动写入 lessons；等待用户确认后再交给 learn Skill 写入
-- 如果有 🧾 Knowledge Usage 建议补记 → 询问用户是否补记 usage ledger；补记只追加 JSONL，不修改 lesson 正文
+- 如果有 🧠 经验候选 → 只列出候选，不自动写入 `<docs_dir>/lessons.md`；等待用户确认后再写入
 - 如果有 🧭 Code Graph Evidence 建议补充 → 询问用户是否现在补 `NOTES.md` / handover 摘要 / 限制说明；明确缺失默认建议先补
 - 如果有 🔀 OpenSpec Tasks Sync 需要同步 → 询问用户是否现在同步 `tasks.md`，并记录同步依据；reconciler 不代为勾选
 - 如果有 🔁 Handover / Cross-Session Continuity 建议补充 → 询问用户是否现在补 state / context-index / handover 指针；明确缺失默认建议先补
@@ -604,7 +600,7 @@ grep -n '^[[:space:]]*- \[' openspec/changes/<name>/tasks.md
 - 检查 README 的 Skill 列表和版本记录是否同步
 - 检查能力自身的路线与待办记录是否需要更新
 - 检查 references/ 下是否有新增文件未被其他 Skill 引用
-- 必须执行 Learn 候选扫描 Gate。若本轮是因为流程缺口、用户纠正或真实踩坑而修改 Skill，至少输出 1 条候选 lesson；如果没有候选，说明为什么这只是普通维护。
+- 必须执行经验候选扫描 Gate。若本轮是因为流程缺口、用户纠正或真实踩坑而修改 Skill，至少输出 1 条候选条目；如果没有候选，说明为什么这只是普通维护。
 - 如果本轮新增或修改 `knowledge-anchor-guide.md`、`knowledge-usage-contract.md` 或 lesson `ID`，必须检查 README 和 doc-sync matrix 是否同步。正常 usage 事件只写全局数据目录，不触发能力文档同步。
 
 ### 全部通过的情况
@@ -619,9 +615,8 @@ grep -n '^[[:space:]]*- \[' openspec/changes/<name>/tasks.md
 
 - **检查不改写**：reconciler 只负责发现缺口并提醒，不替用户改文档。用户说"帮我补"时才动手。
 - **Final Response Gate**：用户说"完成/收尾/本 session 完结"前，必须先运行 reconciler、生成/更新 handover、按需运行 `zimaflow finalize`，并以 `zimaflow close --json` 的 `next_action=can_close` 作为唯一机器完成门；git clean、tests passed、pushed 只是工程完成信号。
-- **learn 扫描不写入**：reconciler 只输出候选 lesson，不直接写 lessons。写入必须由 learn Skill 在用户确认后执行。
-- **usage review 不改正文**：reconciler 可以建议补记 ledger，但不能直接修改 lesson 内容、出现次数、级别、deprecated 状态或 Skill 规则。
-- **handover 摘要不是 ledger**：handover 中的 Knowledge Usage 只服务交接；是否已有使用证据，以 `zimaflow knowledge-record` 管理的全局 JSONL 事件及兼容期历史事件为准。
+- **经验候选不写入**：reconciler 只输出候选条目，不直接写 `<docs_dir>/lessons.md`。写入必须在用户确认后执行；判断标准见 `references/experience-capture.md`（包内提供时）。
+- **经验复核不改正文**：reconciler 可以建议补记或修订，但不能直接修改既有条目内容、出现次数、级别、deprecated 状态或 Skill 规则。
 - **矩阵驱动**：所有检查项来自 doc-sync-matrix.md，不凭 AI 自由发挥。如果矩阵没覆盖的改动类型，标注"矩阵未覆盖，建议人工判断"。
 - **不阻断流程**：即使有缺失项，用户说"不用管"就不管。reconciler 是提醒，不是 gate。
 - **Guardrail 只提醒不代办**：hotfix / rewind / secrets / release 四类收口项，reconciler 只检查、提醒、记入交接；不自动写 INCIDENT、不自动改密钥、不代为 revoke/rotate、不自动发布、不自动打 tag、不自动改发布配置，是否处理由用户决定。

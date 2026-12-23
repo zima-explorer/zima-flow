@@ -156,7 +156,7 @@ zimaflow knowledge-record \
 
 **排障先于修复**：根因未确认前不进 task-planning / requirement-contract / OpenSpec，先用 `superpowers:systematic-debugging`。
 
-**hotfix 严重度分档（P0/P1/P2 hotfix severity）**：P0 完全不可用 → 先止血再定位；P1 部分功能炸 → 快速修复但补最小记录；P2 边缘问题 → 不当热修复，退回正常路由。P0/P1 事后必须补 handover 与 learn 候选。
+**hotfix 严重度分档（P0/P1/P2 hotfix severity）**：P0 完全不可用 → 先止血再定位；P1 部分功能炸 → 快速修复但补最小记录；P2 边缘问题 → 不当热修复，退回正常路由。P0/P1 事后必须补 handover 与经验候选。
 
 > ⚠️ hotfix 严重度与 Step 5.5 的 change impact P1/P2/P3 是**两套独立维度**，不要混用：前者衡量线上影响多严重，后者衡量哪个已确认产物失效。
 
@@ -244,7 +244,7 @@ zimaflow knowledge-record \
 - 启用扩展：无 / 协作交接 / 多环境发布 / 联调UAT记录 / 测试阻断记录 / 产品原型评审
 - 原型评审：不需要 / 建议启用（PRD-driven） / 建议启用（Idea-driven）
 - Context Index：已读取 / 缺失建议 onboarding / 无或不适用
-- 知识预加载：无 / 已加载 kf-...（触发锚点：...）
+- 经验召回：无 / 已加载（来源：`<docs_dir>/lessons.md`，公开版另含锚点表）
 - 代码图证据：未启用 / 已查询 / 不可用（原因）
 - 代码图结论：（如有，1-3 条）
 - 代码图限制：（如有，静态图 / scope / 截断 / risk label 说明）

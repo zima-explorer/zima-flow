@@ -30,14 +30,27 @@ Zimaflow is not an AI coding agent, a project-management system, or a copy of
 your personal workspace. It works with Claude Code, Codex, and WorkBuddy to
 give their coding capabilities a reliable engineering process.
 
-## What's new in 1.22.14
+## What's new in 1.22.18
 
-Zimaflow adds a short project entry point for its shared CLI workflow.
+This release publishes the standalone in-project experience-capture guide
+(`references/experience-capture.md`) in the shared runtime allowlist, covering
+the three-lens discovery check, nine anti-patterns, factual verification,
+deduplication veto rules, and 3-occurrence promotion to `AGENTS.md` or project
+rules. It also ships structured state-index static preflight for `proto-review`
+(`scripts/proto-review-check.py`), a pinned workflow PNG alongside the SVG, and
+Chinese-first descriptions for `proto-review` and `route-decision-recorder`.
+
+### Earlier releases
+
+Zimaflow 1.22.15 separates a missing OpenSpec workspace from an uninitialized
+project. When a project manifest exists but `openspec/config.yaml` does not,
+Doctor reports `openspec_config_missing` and points at `openspec init`, instead
+of repeating a `project init` that is a no-op in that state.
+
+Zimaflow 1.22.14 adds a short project entry point for its shared CLI workflow.
 `host-profile --emit-entry` prints a host-specific Markdown block for starting
 a task, resuming a handover, or closing a session. The block identifies its rule
 file and explains how to confirm loading in a fresh session.
-
-### Earlier releases
 
 Zimaflow 1.22.13 adds first-class Trae project packaging and safe legacy-state
 migration:
@@ -86,7 +99,7 @@ every task into a compliance ceremony.
 ## Quick start
 
 Install the CLI for the host you use before adding Zimaflow. This checkout
-contains Zimaflow 1.22.14.
+contains Zimaflow 1.22.18.
 
 Claude Code:
 
@@ -194,7 +207,7 @@ changes. For this release:
 ```sh
 git clone https://github.com/zima-explorer/zima-flow.git
 cd zima-flow
-git checkout v1.22.14
+git checkout v1.22.18
 ./verify-release.sh --distribution .
 ```
 

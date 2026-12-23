@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u
 
-VERSION="1.22.14"
+VERSION="1.22.18"
 ZIMAFLOW_BIN_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ZIMAFLOW_STATE_FILE_RELATIVE="${ZIMAFLOW_STATE_FILE_RELATIVE:-.zimaflow-state.yaml}"
 ZIMAFLOW_ENTRY_HOST="all"
@@ -1050,6 +1050,7 @@ doctor_gap_metadata() {
     cli_missing) echo "error|true|install_cli|true" ;;
     cli_version_incompatible) echo "error|true|upgrade_cli|true" ;;
     project_not_initialized) echo "error|true|initialize_project|true" ;;
+    openspec_config_missing) echo "error|true|initialize_openspec|true" ;;
     host_profile_missing) echo "error|true|restore_host_profile|true" ;;
     capability_unavailable) echo "error|true|make_capability_available|true" ;;
     runtime_missing) echo "error|true|install_runtime|true" ;;
@@ -1109,6 +1110,7 @@ doctor_next_action() {
     return 0
   fi
   if doctor_has_gap "project_not_initialized"; then printf 'initialize_project_then_resume_intent'; return 0; fi
+  if doctor_has_gap "openspec_config_missing"; then printf 'initialize_openspec_then_resume_intent'; return 0; fi
   if doctor_has_gap "cli_missing"; then printf 'install_cli_then_resume_intent'; return 0; fi
   if doctor_has_gap "cli_version_incompatible"; then printf 'upgrade_cli_then_resume_intent'; return 0; fi
   if doctor_has_gap "host_profile_missing"; then printf 'restore_host_profile_then_resume_intent'; return 0; fi
@@ -1258,6 +1260,12 @@ EOF
   fi
   if [ "$p_initialized" = "true" ] && [ -f "$project/openspec/config.yaml" ]; then
     doctor_add_check "project" "passed" "project_initialized"
+  elif [ "$p_initialized" = "true" ]; then
+    # `.zimaflow/project.yaml` exists but the OpenSpec workspace is missing.
+    # `project init` cannot repair this: it is a no-op once the manifest is
+    # present, so reporting initialize_project would send the host into a loop.
+    doctor_add_check "project" "failed" "openspec_config_missing"
+    doctor_add_gap "openspec_config_missing"
   else
     doctor_add_check "project" "failed" "project_not_initialized"
     doctor_add_gap "project_not_initialized"

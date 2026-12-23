@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit and migrate legacy company Specflow state without destroying evidence."""
+"""Audit and migrate legacy Specflow state without destroying evidence."""
 
 from __future__ import annotations
 

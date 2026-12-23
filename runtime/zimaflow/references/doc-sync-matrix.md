@@ -29,22 +29,22 @@
 | legacy-project-onboarding 产物新增/变更 | 项目 `Designs/Architecture-Overview.md` / `Module-Map.md` / `Interface-Inventory.md` / `Data-Model-ER.md` / `Test-Entry-Points.md` / `Key-Flows.md` / `Implicit-Knowledge-QA.md` | 必须 | 存量项目 code-intelligence baseline 必须落文档，不能只留在对话里 |
 | legacy-project-onboarding 产物新增/变更 | 项目 `.zimaflow/context-index.yaml` | 必须 | context index 只记录 baseline 路径、短 metadata、常用命令、风险锚点、active change 和最新 handover，不复制正文 |
 | handover 生成或更新且项目已有 context index | 项目 `.zimaflow/context-index.yaml` | 建议 | 只更新 `workflow.latest_handover`、必要时更新 `workflow.latest_state` 和 `updated_at`，不复制 handover 正文 |
-| legacy-project-onboarding 发现隐性坑或规则 | Learn 候选扫描结果；确认后写入项目 `lessons.md` 或 `lessons-common.md` | 建议 | 人类补充的隐藏约束可能需要进入经验库 |
+| legacy-project-onboarding 发现隐性坑或规则 | 经验候选扫描结果；确认后写入项目 `<docs_dir>/lessons.md` | 建议 | 人类补充的隐藏约束可能需要进入项目经验库 |
 | Rule 文件改动 | 关联 Skill 的说明（如有） | 建议 | 确保 Skill 文档描述与 rule 行为一致 |
 | config.yaml 规则变更 | Bridge Rule 引用是否仍正确 | 建议 | Bridge Rule 只指路，但要确认指的路没断 |
-| 踩坑 / 调试循环 / 方向返工 | Learn 候选扫描结果；确认后写入项目 `lessons.md` 或 `lessons-common.md` | 建议 | reconciler 必须输出候选或明确"未发现高置信候选"，写入由 learn 在用户确认后执行 |
+| 踩坑 / 调试循环 / 方向返工 | 经验候选扫描结果；确认后写入项目 `<docs_dir>/lessons.md` | 建议 | reconciler 必须输出候选或明确"未发现高置信候选"，写入必须在用户确认后执行 |
 | 知识锚点映射新增/变更 | 你自己的锚点表 + 能力 `README.md`；规则见 `references/knowledge-anchor-guide.md` | 必须 | 新锚点会改变路由前置知识加载行为，必须可发现 |
 | 知识使用账本规则新增/变更 | `references/knowledge-usage-contract.md` + `learn/SKILL.md` + `session-close-reconciler/SKILL.md` + 能力 `README.md` | 必须 | 账本字段、事件类型、全局 data home、淘汰规则必须与 CLI 和执行 Skill 保持一致；能力根只读，不保存真实事件 |
 | 经验质量判断标准新增/变更 | `references/experience-quality-criteria.md` + `learn/SKILL.md` | 必须 | 三镜头判定、九类垃圾特征、去重否决规则、升级自检四问是 learn 的筛选依据，标准变了执行步骤要同步 |
 | 知识使用事件产生 | 用户级 `ZIMAFLOW_DATA_HOME/knowledge-usage-ledger.jsonl` | 建议 | 通过 `zimaflow knowledge-record` 追加 loaded/cited/applied/challenged；能力根只读，不直接改 lesson 正文 |
-| lesson 稳定 ID 新增/变更 | `ZIMAFLOW_DATA_HOME/lessons-common.md` 或项目 `lessons.md` + 你的锚点表（如被锚点引用） | 必须 | 用户级跨项目 lessons 是公开 runtime 的唯一写入位置；私有源旧文件只读兼容 |
-| 用户纠正关键流程 / 路径 / 脱敏 / 状态判断 | Learn 候选扫描结果 | 建议 | 例如真源/runtime 路径误用、公开内容脱敏、UAT 与上线状态修正 |
+| 经验条目稳定 ID 新增/变更 | 项目 `<docs_dir>/lessons.md` | 必须 | 条目以稳定 ID 引用；判断标准见 `references/experience-capture.md`（包内提供时） |
+| 用户纠正关键流程 / 路径 / 脱敏 / 状态判断 | 经验候选扫描结果 | 建议 | 例如真源/runtime 路径误用、公开内容脱敏、UAT 与上线状态修正 |
 | 技术决策（选型、架构变更） | `Decisions/` 或 `design.md` | 必须 | 决策必须有文档可追溯 |
 | 依赖变更（新增/升级/移除） | 项目 `PROGRESS.md` 或 `CHANGELOG` | 建议 | 记录依赖变化及原因 |
 | 工时估算偏差发现 | 项目 `project-workload-overrides.md`；基准见 `references/workload-baseline.md` | 建议 | 校准工时基准，下次更准；基准文件本身保持静态，不在其中累积校准记录 |
 | 项目上下文配置变更 | 仓库 `.zimaflow/project.yaml`；如为本机覆盖则用户级 `~/.zimaflow/projects.yaml` | 必须 | 可移植项目名/默认文档根提交到仓库；个人绝对路径只留用户配置，不进入共享提交 |
 | zimaflow 自身改动 | zimaflow `README.md` + 版本记录 | 必须 | 更新 Skill 列表、设计决策、版本记录 |
-| zimaflow 自身改动来自流程缺口或真实踩坑 | Learn 候选扫描结果 | 建议 | 规则直接回写不能替代 lesson 统计，至少输出候选供用户确认 |
+| zimaflow 自身改动来自流程缺口或真实踩坑 | 经验候选扫描结果 | 建议 | 规则直接回写不能替代条目沉淀，至少输出候选供用户确认 |
 | 能力自身改动 | 能力自己的路线与待办记录（如涉及 harness 讨论） | 建议 | 更新待实施方案或参考资料 |
 | zimaflow state 文件规则变更 | `references/Design-Zimaflow-State.md` + zimaflow `README.md` + 相关 Skill | 必须 | `.zimaflow-state.yaml` 字段、phase 或读写责任变化会影响跨工具恢复和收口判断 |
 | P0/P1 紧急热修复完成 | 项目 `INCIDENT/` 事故记录（如无独立 INCIDENT 文档，写入 handover"遗留与下一步"或 `PROGRESS.md`） | 必须 | 记录事故现象、根因、修复摘要、验证结果，以及 24h 内待补的 CHANGE/SUMMARY/tests/LESSONS 项；hotfix 严重度 P0/P1 不能只止血不留痕 |

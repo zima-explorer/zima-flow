@@ -4,4 +4,4 @@ source_fingerprint: e5767b95151280af012b3322fff034fa5bcc58fd74e37eaad1274df9f2fe
 host_id: workbuddy
 packaging_mode: direct_source
 shared_runtime_path: ../../runtime/zimaflow
-shared_runtime_sha256: f1f4906e6bc70cb57cf320729b5a1021ac52a5c9ac3301441023538599dc690f
+shared_runtime_sha256: 9f8d183f15d51eef626b2c4fc6547c6d51f35d6677ed6b573bc7caac94cabf14

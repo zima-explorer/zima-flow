@@ -1,9 +1,7 @@
 ---
 name: route-decision-recorder
 description: >
-  Use when a project has entered full-mode planning and needs a documented route
-  decision before OpenSpec propose, especially for product pivots, architecture
-  changes, multi-slice work, or cross-repo execution.
+  路线决策记录（route-decision-recorder）。项目进入 full 模式规划后、OpenSpec propose 之前，需要把本轮路线决策落成文档时触发；适用于产品转向、架构变更、多 slice 拆分或跨仓协作。
 sync: false
 sync_reason: 有意不同步：套件内部子 Skill，由 Zimaflow 主入口路由；宿主 adapter 从独立源码仓生成或注入同一能力根
 ---

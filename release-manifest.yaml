@@ -1,12 +1,12 @@
 schema_version: 2
-zimaflow_version: 1.22.14
-source_commit: 24842b9d1e931237c2489b663d9cf7779a0fed9d
+zimaflow_version: 1.22.18
+source_commit: 4c163d618849b50a65f19a2b22a87101bdf5dee4
 host_capability_fingerprint: e5767b95151280af012b3322fff034fa5bcc58fd74e37eaad1274df9f2fed1c0
-build_id: zimaflow-1.22.14-24842b9d1e931237c2489b663d9cf7779a0fed9d
+build_id: zimaflow-1.22.18-4c163d618849b50a65f19a2b22a87101bdf5dee4
 reproducible_build: true
 promotion: immutable_tested_bundle
 license: MIT
-payload_sha256: 3f6ec86a54ace492c47f500398f8800106dd24e9b7c95f1286b3dbba1d8b931f
+payload_sha256: f37df74784087017a17c51b20b24a2ab42fe066baacf1648e98b74dcbafc785e
 ownership:
   source: private_zimaflow_repository
   release_bundle: generated_from_shared_source
@@ -39,13 +39,13 @@ forbidden_path_globs:
 artifacts:
   claude:
     path: plugins/claude
-    sha256: d9420168103f89076036075dc45e7a815b9e78cf06f0927f5d0a4a85ea404c44
+    sha256: be203930017271998ce92bbce830e4aeed5af72c9f11fae788b5bd6f0d62a97c
   codex:
     path: plugins/codex
-    sha256: 993598ccb8985202d7cbd24e1b94db5a19fe8318cca2550b069a9e36c6636b32
+    sha256: 7ea68143a40a8cbc43f43d68a9a50a155c973e6df1e21d9ced6d55998a041297
   workbuddy:
     path: adapters/workbuddy
-    sha256: c67e647fc5759703abb1f2f91bb5185312ea82db113484457e2eee8bd16f2bff
+    sha256: dde8308e82a451da05c0a3cf04d58a423df2a05936ef2ef2ae818301726a7432
   shared_runtime:
     path: runtime/zimaflow
-    sha256: f1f4906e6bc70cb57cf320729b5a1021ac52a5c9ac3301441023538599dc690f
+    sha256: 9f8d183f15d51eef626b2c4fc6547c6d51f35d6677ed6b573bc7caac94cabf14

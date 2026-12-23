@@ -59,7 +59,7 @@ session-close-reconciler 在 handover 前检查：
 - state 中的 `handover.latest_path` 是否存在。
 - context-index 的 `workflow.latest_handover` 是否与最新 handover 明显脱节。
 - context-index 的 `workflow.latest_state` 是否仍指向 active state。
-- knowledge usage 是否只停留在 handover 叙事里，而没有 ledger 证据。
+- 本轮复用的既有经验条目是否只停留在 handover 叙事里，而没有落到 `<docs_dir>/lessons.md` 或回写规则。
 
 发现脱节时只提醒，不自动改写；用户确认"现在补"后再协助写回。
 
@@ -85,7 +85,7 @@ handover-manager 生成 handover 时必须写明下一次 session 的 restore co
 | `archive.status/docs_synced` | 执行 Agent / `session-close-reconciler` | archive 与 docs sync 后 |
 | `handover.latest_path/updated_at` | `handover-manager` | handover 生成后 |
 | `context-index.workflow.latest_handover/latest_state` | `handover-manager` | handover 生成后；只写 `docs://` / `repo://` 逻辑路径和短状态 |
-| `knowledge usage ledger` | `learn` / 执行 Agent | 用户确认复用 / 引用 / 应用 / 质疑知识后，通过 `zimaflow knowledge-record` 写全局 ledger |
+| 经验条目复用结论 | 执行 Agent / `handover-manager` | 用户确认复用已有条目后，在 handover 记录条目 ID 与结论（适用 / 需修订 / 已过期） |
 
 ## Knowledge Usage 边界
 
@@ -122,5 +122,5 @@ handover-manager 生成 handover 时必须写明下一次 session 的 restore co
 - `sdd-router` 遇到继续类触发词时优先进入 recall 路径。
 - `handover-manager` 的启动指引包含 restore command。
 - `session-close-reconciler` 能检查 state / handover / context-index 的明显脱节。
-- `learn` / `session-close-reconciler` / `handover-manager` 对 ledger、lesson 候选和用户确认的边界一致。
+- `session-close-reconciler` / `handover-manager` 对经验候选、条目复用和用户确认的边界一致。
 - grep 型测试守护上述规则不被误删。

@@ -21,13 +21,23 @@ AI Coding 让实现变快，但需求边界、关键决策、验证结果和上�
 
 Zimaflow 不是 AI 编程 agent，不是项目管理系统，也不是个人工作区的镜像。它与 Claude Code、Codex 和 WorkBuddy 配合，为已有的编码能力补上一条可靠的工程流程。
 
-## 1.22.14 有什么更新
+## 1.22.18 有什么更新
 
-Zimaflow 为共用 CLI 工作流增加了简短的项目入口。`host-profile --emit-entry`
-输出适合对应宿主的 Markdown 指令块，用于开始任务、续接交接和收尾。指令块给出
-规则文件位置以及在新会话确认加载的方法。
+本版本将项目内轻量经验沉淀判断标准（`references/experience-capture.md`）纳入公开
+运行时白名单，提供三镜头判断、九类垃圾自检、事实核验、去重否决及同类坑 3 次升级
+回写 `AGENTS.md` / 项目规则的完整规范。同时包含 `proto-review` 结构化状态索引与
+静态预检脚本（`scripts/proto-review-check.py`）、工作流 PNG 图，以及 `proto-review`
+与 `route-decision-recorder` 的中文优先描述。
 
 ### 此前版本
+
+Zimaflow 1.22.15 把「OpenSpec 工作区缺失」与「项目未初始化」区分开。当项目清单
+已存在但 `openspec/config.yaml` 缺失时，Doctor 报告 `openspec_config_missing` 并
+指向 `openspec init`，而不是重复执行在该状态下无效的 `project init`。
+
+Zimaflow 1.22.14 为共用 CLI 工作流增加了简短的项目入口。`host-profile --emit-entry`
+输出适合对应宿主的 Markdown 指令块，用于开始任务、续接交接和收尾。指令块给出
+规则文件位置以及在新会话确认加载的方法。
 
 Zimaflow 1.22.13 新增一等 Trae 项目包与安全的旧状态迁移：
 
@@ -58,7 +68,7 @@ Zimaflow 会先按改动规模选择合适的流程档位：
 
 ## 快速开始
 
-先安装你所使用宿主的 CLI。本仓库包含 Zimaflow 1.22.14。
+先安装你所使用宿主的 CLI。本仓库包含 Zimaflow 1.22.18。
 
 Claude Code：
 
@@ -142,7 +152,7 @@ release manifest 用于验证不可变发行 payload。请 checkout 要验证的
 ```sh
 git clone https://github.com/zima-explorer/zima-flow.git
 cd zima-flow
-git checkout v1.22.14
+git checkout v1.22.18
 ./verify-release.sh --distribution .
 ```
 

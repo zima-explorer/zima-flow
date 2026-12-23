@@ -278,11 +278,9 @@ updated_by: legacy-project-onboarding
 - 风险锚点只记录标签，例如 `state machine`、`permission boundary`。
 - 如果旧 index 已存在，保留未知字段，优先增量更新本 Skill 负责的字段。
 
-### Step 8：知识账本
+### Step 8：经验沉淀
 
-如果本次 onboarding 读取或应用了锚点表中的知识（规则见 `knowledge-anchor-guide.md`），按 `knowledge-usage-contract.md` 追加 ledger 事件。
-
-如果本次产出了可复用经验，不直接写入 lessons；交给 `learn` 做用户确认。
+如果本次产出了可复用经验，不直接写入 `<docs_dir>/lessons.md`；先整理成候选条目，等用户确认后再写入。判断标准见 `references/experience-capture.md`（包内提供时）。
 
 ### Step 9：收口
 
@@ -293,7 +291,7 @@ updated_by: legacy-project-onboarding
 - 已确认事实
 - 推断和待确认问题
 - 建议优先补齐的隐性知识
-- 是否建议触发 `learn`
+- 是否建议沉淀经验到 `<docs_dir>/lessons.md`
 
 ## 原则
 
